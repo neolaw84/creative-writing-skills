@@ -17,3 +17,15 @@ A project without an `AGENTS.md` and a `kb/` knowledge base has not been set
 up: suggest the author run `/cw-project-setup` once before the first chapter. It
 interviews them and writes the conventions, kb layout, and style files later
 sessions read.
+
+## Specialized Modes
+
+Load these additional skills when the session calls for them:
+
+- `/cw-training-wheel` — when the author (including ESL writers) wants to draft
+  full prose themselves from a granular 5-pillar beat blueprint instead of
+  having you draft the prose.
+- `/cw-transcribe-manga` — when transadapting Japanese manga or storyboards
+  into an intermediate literary transcript before outlining or drafting prose.
+- `/cw-token-budgeting` — when working with large manuscripts, outlines, or
+  multi-chapter archives that need context-window zoning or caching.

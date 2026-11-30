@@ -78,6 +78,23 @@ Copy or symlink `plugin/antigravity/` to one of:
 """
 
 
+MUSE_EXTRA_SKILLS = ("training-wheel", "transcribe-manga", "token-budgeting")
+
+MUSE_SPECIALIZED_MODES = """
+## Specialized Modes
+
+Load these additional skills when the session calls for them:
+
+- `/cw-training-wheel` — when the author (including ESL writers) wants to draft
+  full prose themselves from a granular 5-pillar beat blueprint instead of
+  having you draft the prose.
+- `/cw-transcribe-manga` — when transadapting Japanese manga or storyboards
+  into an intermediate literary transcript before outlining or drafting prose.
+- `/cw-token-budgeting` — when working with large manuscripts, outlines, or
+  multi-chapter archives that need context-window zoning or caching.
+"""
+
+
 def map_skill(name: str) -> str:
     return SKILL_ALIASES.get(name, f"cw-{name}")
 
@@ -238,6 +255,15 @@ def convert_agent(
         ]
     )
     new_body = rewrite_references(body, skills, agents, package_name)
+    if orig_name == "muse":
+        extras = [f"/{map_skill(s)}" for s in MUSE_EXTRA_SKILLS if s in skills]
+        if extras and "Load these skills when the task fits:" in new_body:
+            new_body = re.sub(
+                r"(Load these skills when the task fits:[^\n.]+)\.",
+                lambda m: f"{m.group(1)}, {', '.join(extras)}.",
+                new_body,
+                count=1,
+            )
     dest_path.write_text(new_fm + new_body, encoding="utf-8")
 
 
@@ -273,6 +299,8 @@ def convert_skill_md(
             "- `resources/meridian-cli.md`",
             "- `resources/antigravity.md` — Google Antigravity (VS Code / Antigravity IDE) with this plugin.\n- `resources/meridian-cli.md`",
         )
+    elif orig_skill == "creative-writing-muse":
+        new_body = new_body.rstrip() + "\n" + MUSE_SPECIALIZED_MODES
 
     dest_path.write_text(
         "---\n" + "\n".join(updated_fm_lines) + "\n---" + new_body,

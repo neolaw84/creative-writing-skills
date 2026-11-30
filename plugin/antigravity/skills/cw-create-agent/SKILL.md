@@ -42,9 +42,8 @@ relevant samples, maps, and skills).
 
 ## Output Structure
 
-Confirm with the author whether they want a standalone **Antigravity plugin
-bundle** (recommended for reuse across projects) or a **workspace-local agent**
-under `.agents/`.
+The output is a standalone **Antigravity plugin
+bundle** (for reuse across projects)
 
 Default Antigravity plugin layout:
 
@@ -69,9 +68,6 @@ Default Antigravity plugin layout:
             ├── samples/
             └── style/
 ```
-
-For a workspace-local agent, place the agent at `.agents/agents/<author-slug>.md`
-and the reference library in the project's agreed reference directory (or `kb/`).
 
 ## Workflow
 
@@ -136,9 +132,8 @@ and the reference library in the project's agreed reference directory (or `kb/`)
      context-budgeting rules (e.g., load 1–2 style guides and 1 register-matched
      sample bundle per task).
    - Document the corpus size, token zone, and sampling method used.
-   - If building a plugin bundle, also write `skills/<author-slug>/SKILL.md`
-     (following `/cw-llm-writing` and `/cw-muse` workflow hooks) and
-     `plugin.json`.
+   - Also write `skills/<author-slug>/SKILL.md` (following `/cw-llm-writing` and 
+     `/cw-muse` workflow hooks) and `plugin.json`.
 
 9. **Audit Sample Volume (Mandatory)**:
    - Measure total byte/character size of the raw corpus vs. the compiled files
@@ -151,7 +146,7 @@ and the reference library in the project's agreed reference directory (or `kb/`)
 ## Principles
 
 - **Logistics as Engine**: Capture the concrete "how" of the author's world
-  (supply chains, economics, physical constraints, social mechanics).
+  (science, technology, economics, physical constraints, social mechanics).
 - **Show, Don't Tell**: Ensure style guides and samples highlight how the author
   reveals character and world through action, behavior, and sensory detail
   (`/cw-writing-principles`).
