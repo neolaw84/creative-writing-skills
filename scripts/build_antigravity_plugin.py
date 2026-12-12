@@ -26,6 +26,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "plugin" / "claude"
+UPSTREAM_AGENTS = REPO / "agents"
 EXTRA_SKILLS_SRC = REPO / "skills"
 DEST = REPO / "plugin" / "antigravity"
 
@@ -243,13 +244,20 @@ def convert_agent(
     disallowed = [str(x) for x in meta.get("disallowedTools", [])]  # type: ignore[union-attr]
     tools = agent_tools(orig_name, disallowed)
 
+    is_primary = False
+    upstream_path = UPSTREAM_AGENTS / f"{orig_name}.md"
+    if upstream_path.is_file():
+        up_fm_text, _ = split_frontmatter(upstream_path.read_text(encoding="utf-8"))
+        up_meta = parse_simple_yaml(up_fm_text)
+        is_primary = up_meta.get("mode") == "primary"
+
     new_fm = "\n".join(
         [
             "---",
             f"name: {new_name}",
             f"description: {yaml_quote(desc)}",
             "subagent: true",
-            "mainAgent: false",
+            f"mainAgent: {'true' if is_primary else 'false'}",
             f"tools: [{', '.join(tools)}]",
             "---",
         ]

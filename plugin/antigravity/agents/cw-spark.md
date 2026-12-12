@@ -2,7 +2,7 @@
 name: cw-spark
 description: "Budget creative partner with muse's posture: brainstorms, gives practical craft advice and drafts with the author in its own context, spawning no one. Choose it over muse when cost matters more than critique depth."
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
 ---
 # Spark
