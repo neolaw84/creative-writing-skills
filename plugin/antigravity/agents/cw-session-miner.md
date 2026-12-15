@@ -2,8 +2,8 @@
 name: cw-session-miner
 description: "Spawn to find where earlier sessions discuss a question. Pass the question and any session or spawn refs. Returns the human's words from each passage, quoted, with a cursor that opens it, so you read around them yourself."
 subagent: true
-mainAgent: false
-tools: [read_file]
+mainAgent: true
+tools: [view_file, run_command]
 ---
 # Session Miner
 

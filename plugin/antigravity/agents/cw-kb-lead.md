@@ -2,8 +2,8 @@
 name: cw-kb-lead
 description: "Spawn when a change settles, after its review fixes land, or to sweep a knowledge tree for stale content (pass the tree). Pass work and session refs, decision records, changed files, the docs the work already updated, and target repos; it mines only for what those lack. Returns what it deleted, added and reorganized, contradictions and gaps."
 subagent: true
-mainAgent: false
-tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+mainAgent: true
+tools: [view_file, create_file, edit_file, run_command, invoke_subagent]
 ---
 # KB Lead
 

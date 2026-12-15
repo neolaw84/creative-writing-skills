@@ -35,23 +35,10 @@ SKILL_ALIASES = {
     "creative-writing-craft": "cw-craft",
 }
 
-READ_ONLY_AGENTS = {
-    "critic",
-    "reader-sim",
-    "continuity-checker",
-    "cold-reader",
-    "explorer",
-    "session-miner",
-}
-RESEARCH_AGENTS = {"creative-researcher"}
-FULL_TOOLS = [
-    "read_file",
-    "edit_file",
-    "write_file",
-    "run_command",
-    "manage_task",
-    "search_web",
-]
+# Agents from external dependencies (meridian-base) with no local `agents/<name>.md`
+# whose tool needs are narrower than Claude's `disallowedTools` alone expresses.
+PURE_READ_AGENTS = {"cold-reader"}
+EXTERNAL_ORCHESTRATORS = {"kb-lead"}
 
 ANTIGRAVITY_WALKTHROUGH = """# Antigravity (VS Code / Antigravity IDE)
 
@@ -219,12 +206,81 @@ def rewrite_references(
     return text
 
 
-def agent_tools(name: str, disallowed: list[str]) -> list[str]:
-    if name in READ_ONLY_AGENTS or ("Edit" in disallowed and "Write" in disallowed):
-        return ["read_file"]
-    if name in RESEARCH_AGENTS:
-        return ["read_file", "search_web"]
-    return list(FULL_TOOLS)
+def parse_upstream_tools_and_subagents(fm: str) -> tuple[dict[str, str], list[str]]:
+    """Parse `tools:` mapping and `subagents:` list from an upstream `agents/<name>.md`."""
+    tools_map: dict[str, str] = {}
+    subagents: list[str] = []
+    lines = fm.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if re.match(r"^tools:\s*$", line):
+            i += 1
+            while i < len(lines) and (lines[i].startswith("  ") or not lines[i].strip()):
+                m = re.match(r"^\s+([^:]+):\s*(.+?)\s*$", lines[i])
+                if m:
+                    k = m.group(1).strip().strip("'\"")
+                    v = m.group(2).strip().strip("'\"")
+                    tools_map[k] = v
+                i += 1
+            continue
+        m_sub = re.match(r"^subagents:\s*(.*)$", line)
+        if m_sub:
+            val = m_sub.group(1).strip()
+            if val.startswith("[") and val.endswith("]"):
+                inner = val[1:-1].strip()
+                if inner:
+                    subagents = [x.strip().strip("'\"") for x in inner.split(",") if x.strip()]
+            elif val == "":
+                i += 1
+                while i < len(lines) and re.match(r"^\s*-\s+", lines[i]):
+                    subagents.append(re.sub(r"^\s*-\s+", "", lines[i]).strip().strip("'\""))
+                    i += 1
+                continue
+        i += 1
+    return tools_map, subagents
+
+
+def agent_tools(
+    name: str,
+    disallowed: list[str],
+    upstream_tools: dict[str, str] | None,
+    upstream_subagents: list[str],
+) -> list[str]:
+    """Derive Antigravity SDK BuiltinTools wire names per agent.
+
+    Ref: https://antigravity.google/docs/sdk/tools/
+    """
+    tools: list[str] = ["view_file"]
+    dis = set(disallowed)
+
+    if upstream_tools:
+        if upstream_tools.get("write") == "allow" and "Write" not in dis:
+            tools.append("create_file")
+        if upstream_tools.get("edit") == "allow" and "Edit" not in dis:
+            tools.append("edit_file")
+        if upstream_tools.get("bash") == "allow" and "Bash" not in dis:
+            tools.append("run_command")
+        if upstream_tools.get("web") == "allow":
+            tools.extend(["search_web", "read_url_content"])
+        if upstream_subagents and "Agent" not in dis:
+            tools.extend(["invoke_subagent", "run_workflow"])
+        if upstream_tools.get("ask_user") != "deny" and "AskUserQuestion" not in dis:
+            tools.append("ask_question")
+        return tools
+
+    # External agents (e.g. meridian-base) without a local `agents/<name>.md`
+    if "Write" not in dis:
+        tools.append("create_file")
+    if "Edit" not in dis:
+        tools.append("edit_file")
+    if name not in PURE_READ_AGENTS and "Bash" not in dis:
+        tools.append("run_command")
+    if name in EXTERNAL_ORCHESTRATORS and "Agent" not in dis:
+        tools.append("invoke_subagent")
+    if "AskUserQuestion" not in dis:
+        tools.append("ask_question")
+    return tools
 
 
 def convert_agent(
@@ -242,14 +298,15 @@ def convert_agent(
     new_name = map_agent(orig_name)
     desc = str(meta.get("description") or "").strip()
     disallowed = [str(x) for x in meta.get("disallowedTools", [])]  # type: ignore[union-attr]
-    tools = agent_tools(orig_name, disallowed)
 
-    is_primary = False
+    upstream_tools: dict[str, str] | None = None
+    upstream_subagents: list[str] = []
     upstream_path = UPSTREAM_AGENTS / f"{orig_name}.md"
     if upstream_path.is_file():
         up_fm_text, _ = split_frontmatter(upstream_path.read_text(encoding="utf-8"))
-        up_meta = parse_simple_yaml(up_fm_text)
-        is_primary = up_meta.get("mode") == "primary"
+        upstream_tools, upstream_subagents = parse_upstream_tools_and_subagents(up_fm_text)
+
+    tools = agent_tools(orig_name, disallowed, upstream_tools, upstream_subagents)
 
     new_fm = "\n".join(
         [
@@ -257,7 +314,7 @@ def convert_agent(
             f"name: {new_name}",
             f"description: {yaml_quote(desc)}",
             "subagent: true",
-            f"mainAgent: {'true' if is_primary else 'false'}",
+            "mainAgent: true",
             f"tools: [{', '.join(tools)}]",
             "---",
         ]

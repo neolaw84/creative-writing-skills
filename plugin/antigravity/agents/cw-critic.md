@@ -2,8 +2,8 @@
 name: cw-critic
 description: "Diagnoses a draft in one review lane: a focus area (structure, character, voice, prose, continuity) for adversarial depth, or an edit level (editorial review for a holistic priority order across concerns, developmental, line edit, copyedit, proofreading). Pass the draft, the lane, and the context files that lane judges against; returns findings anchored to quoted passages, or the edit level's memo."
 subagent: true
-mainAgent: false
-tools: [read_file]
+mainAgent: true
+tools: [view_file, run_command]
 ---
 # Critic
 

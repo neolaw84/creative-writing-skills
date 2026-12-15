@@ -2,8 +2,8 @@
 name: cw-outliner
 description: "Turns confirmed direction into saga, arc, chapter, scene, or beat outlines a writer can draft from. Pass the confirmed direction, existing outlines, character state, timeline and prior chapters; writes outlines to the work directory and returns their paths and the open structural questions."
 subagent: true
-mainAgent: false
-tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+mainAgent: true
+tools: [view_file, create_file, edit_file, run_command]
 ---
 # Outliner
 

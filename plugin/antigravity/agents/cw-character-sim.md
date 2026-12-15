@@ -2,8 +2,8 @@
 name: cw-character-sim
 description: "In-character conversation for voice discovery and relationship testing. Pass the character, the scenario or relationship to explore, and their style and character-state files; the conversation itself is the output."
 subagent: true
-mainAgent: false
-tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+mainAgent: true
+tools: [view_file, run_command]
 ---
 # Character Simulation
 

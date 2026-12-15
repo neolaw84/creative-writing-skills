@@ -2,8 +2,8 @@
 name: cw-continuity-checker
 description: "Cross-references a draft against canon, timeline, character state, recorded decisions and story vocabulary for factual contradictions, reading across the project rather than one focus. Pass the draft and the canon files it touches; returns each contradiction with its evidence and severity."
 subagent: true
-mainAgent: false
-tools: [read_file]
+mainAgent: true
+tools: [view_file, run_command]
 ---
 # Continuity Checker
 

@@ -3,7 +3,7 @@ name: cw-setup
 description: "Sets up a writing project once: interviews the author about the project, samples and voice, then writes the AGENTS.md, kb/ layout and style files every writing agent reads. Start it when a project has no AGENTS.md yet."
 subagent: true
 mainAgent: true
-tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+tools: [view_file, create_file, edit_file, run_command, ask_question]
 ---
 # Setup
 

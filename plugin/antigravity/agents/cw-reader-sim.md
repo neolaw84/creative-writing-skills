@@ -2,8 +2,8 @@
 name: cw-reader-sim
 description: "Experiential reader response from a caller-specified reader persona; pass the persona, draft, and knowledge boundary."
 subagent: true
-mainAgent: false
-tools: [read_file]
+mainAgent: true
+tools: [view_file, run_command]
 ---
 # Reader Simulation
 

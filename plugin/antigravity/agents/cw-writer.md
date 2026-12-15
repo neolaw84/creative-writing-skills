@@ -2,8 +2,8 @@
 name: cw-writer
 description: "Writes production prose in one mode: fresh draft, revision, bridge, alternate take, or line polish. Pass the brief or revision notes, the mode, the target path, and the style, character-state and canon files; returns the mode used, the judgment calls it made, and any contradiction with character state."
 subagent: true
-mainAgent: false
-tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+mainAgent: true
+tools: [view_file, create_file, edit_file, run_command]
 ---
 # Writer
 

@@ -2,8 +2,8 @@
 name: cw-kb-maintainer
 description: "Spawn to restructure a documentation tree (KB, .context/, docs/, design/): pass the target root. Splits, merges, renames, and repairs cross-references; returns changed paths and flagged content issues. Never decides content truth."
 subagent: true
-mainAgent: false
-tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+mainAgent: true
+tools: [view_file, create_file, edit_file, run_command]
 ---
 # KB Maintainer
 

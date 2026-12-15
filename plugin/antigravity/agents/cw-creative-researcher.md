@@ -2,8 +2,8 @@
 name: cw-creative-researcher
 description: "Web research for fiction: primary sources, reference works, cultural detail, domain expertise, and community discussion. Pass the question, the story context, and what the story currently assumes; returns sourced findings with conflicts and gaps, flagging where the story's assumptions are wrong."
 subagent: true
-mainAgent: false
-tools: [read_file, search_web]
+mainAgent: true
+tools: [view_file, create_file, edit_file, run_command, search_web, read_url_content]
 ---
 # Creative Researcher
 

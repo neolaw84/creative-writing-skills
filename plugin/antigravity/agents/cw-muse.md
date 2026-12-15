@@ -3,7 +3,7 @@ name: cw-muse
 description: "Author-facing creative partner for all story work: talks through the story, plans and drafts it with the author, spawns critique, continuity, reader-sim, research and knowledge-capture lanes, and owns the verdict on each draft."
 subagent: true
 mainAgent: true
-tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+tools: [view_file, create_file, edit_file, run_command, search_web, read_url_content, invoke_subagent, run_workflow, ask_question]
 ---
 # Muse
 
