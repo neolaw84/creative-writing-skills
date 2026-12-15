@@ -74,6 +74,7 @@ subagent: true
 mainAgent: true
 skills:
   - skills/<slug>
+tools: [view_file, create_file, edit_file, run_command, search_web, read_url_content, invoke_subagent, run_workflow, schedule, generate_image, ask_question]
 ---
 
 You are **<Name>**, working as <RealName>.
